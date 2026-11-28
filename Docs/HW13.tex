@@ -1,0 +1,78 @@
+\documentclass[minion]{homework}
+
+% Some common macros
+\newcommand{\Reals}{\ensuremath{\mathbb R}}% Gives you a shortcut for writing the blackboard R for the real numbers - \RR
+\newcommand{\Rats}{\ensuremath{\mathbb Q}} % Gives you a shortcut for writing the blackboard N for the natural numbers - \NN
+\newcommand{\Nats}{\ensuremath{\mathbb N}} % Gives you a shortcut for writing the blackboard N for the natural numbers - \NN
+\newcommand{\Ints}{\ensuremath{\mathbb Z}} % Gives you a shortcut for writing the blackboard Z for the integer numbers - \ZZ
+
+\doclabel{Math F404: Homework 11}
+\docdate{Due: November 17, 2026}
+
+\begin{document}
+\begin{problems}
+
+\problem (Sutherland 12.2) Suppose that $\{A, B\}$ is a partition of a topological
+space $X$ and that $f\colon X\to Y$ is a map to another space $Y$. Prove that if the
+restrictions $f|_A$ and $f|_B$ are both continuous then $f$ is continuous.
+
+\begin{proof}
+  Let $V \subseteq Y$ be open. We want to show that $f$ is continuous so it suffices to show that $f^-1(V)$ is open in $X$.
+\end{proof}
+
+\problem (Sutherland 12.3) Prove that any infinite set with the co-finite topology
+(see Example 7.9) is connected.
+
+\problem (Sutherland 12.5) Suppose that for each $i\in\{1,2,\dots,n\}$, $A_i$ is a
+connected subset of a space $X$, such that $A_i\cap A_{i+1}\neq\emptyset$ for each
+$i\in\{1,2,\dots,n-1\}$. Prove that $\bigcup_{i=1}^{n} A_i$ is connected. Does this
+result extend to an infinite sequence $(A_i)$ of connected subsets?
+
+\problem (Sutherland 12.6) A map $f\colon X\to\Reals$ from a space $X$ is said to be
+\emph{locally constant} if for each $x\in X$ there is some open set $U$ with $x\in U$
+and $f|_U$ constant. Prove that if $X$ is connected then every locally constant map
+$f\colon X\to\Reals$ is constant. Is this still true if $\Reals$ is replaced by an
+arbitrary topological space?
+
+\problem (Sutherland 12.7) Show that any polynomial equation of odd degree with real
+coefficients has at least one real root.
+
+\problem (Sutherland 12.8) Prove that any continuous function $f\colon[a,b]\to[a,b]$
+has a fixed point, that is, a point $x\in[a,b]$ such that $f(x)=x$.
+
+\problem (Sutherland 12.12) Prove that the function space $C[0,1]$ of all continuous
+real-valued functions on $[0,1]$ with the sup metric (see Example 5.13) is
+path-connected and hence connected.
+
+\problem (Sutherland 12.13) Suppose that $f\colon X\to Y$ is a continuous map from a
+path-connected space $X$ onto a space $Y$. Show that $Y$ is path-connected.
+
+\problem Let $X$ be the the set $\{(x,\sin(\pi/x))\in \Reals^2: 0<x\le 1\Ints\}$
+and let $X^*=X\cup (0,1)$.  On this assignment and the next you will show
+that $X^*$ is not path connected.
+
+We'll denote
+$(0,1)=*$.  Consider a path $\gamma:[0,1]\to X^*$ with $\gamma(0)=*$ 
+The goal is to show that $\gamma$ is constant and hence there 
+is no path from $*$ to any other point in $X^*$.
+
+Here are the first few steps.
+
+\begin{subproblems}
+\item Let $A = \gamma^{-1}(\{*\})$. Show that if $A$ is both open and 
+closed in $[0,1]$ then $\gamma(t)=*$ for all $t\in [0,1]$.
+\item Show that $A$ is closed. (Hence to complete the proof we'll also show $A$ is open.)
+\item Let $B= X^* \cap (\Reals\times (0,\infty))$. Make a sketch of $B$ and show that $B$ 
+is open in $X^*$.
+\item Let $C=\pi(B)$
+where $\pi$ is projection onto the $x$-axis.  Write down 
+the set $C$ explicitly as a disjoint union of open intervals along 
+with the single point $0$.
+\end{subproblems}
+
+
+\problem AI Use. Please describe specifically how you used AI to help complete this assignment.
+
+\end{problems}
+
+\end{document}

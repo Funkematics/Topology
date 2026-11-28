@@ -6,57 +6,78 @@
 \newcommand{\Nats}{\ensuremath{\mathbb N}} % Gives you a shortcut for writing the blackboard N for the natural numbers - \NN
 \newcommand{\Ints}{\ensuremath{\mathbb Z}} % Gives you a shortcut for writing the blackboard Z for the integer numbers - \ZZ
 
-\doclabel{Math F404: Homework 11}
+\doclabel{Math F404: Homework 12}
 \docdate{Due: November 17, 2026}
 
 \begin{document}
 \begin{problems}
 
 \problem Suppose $f:X\to Y$ is a bijection. Show that if $A\subset X$, $(f^{-1})^{-1}(A)=f(A)$.
-That is, show that the preimage of $A$ under $f^{-1}$ is $f(A)$.  Note that the 
-two superscripts $-1$ are doing different work, so they do not simply cancel 
+That is, show that the preimage of $A$ under $f^{-1}$ is $f(A)$.  Note that the
+two superscripts $-1$ are doing different work, so they do not simply cancel
 as they would if both meant ``inverse function''.
 \newline
 \begin{proof}
   We show equality by showing both $(f^{-1})^{-1}(A) \subseteq f(A)$ and $(f^{-1})^{-1}(A) \supseteq f(A)$. \newline
-  $(\subseteq)$ Let $y \in (f^{-1})^{-1}(A)$. By definition of preimage $f^{-1}(y) \in A$. Set $a := f^{-1}(y)$. Then $ a \in A$ and $f(a) = f(f^{-1}(y)) = y$. Hence $ y \in f(A)$. \newline
-  $(\supseteq)$ Let $y \in f(A)$. Then by definition of image there exists $a \in f(a)$ with $f(a) = y$. Apply the inverse to both sides and get
-  \begin{align*}
-    a &= f^{-1}(y) \\  
-      &= f^{-1}(f(a)) = a
-  \end{align*}
-  Since $a \in A$ was arbitrary we have $y \in (f^{-1})^{-1}(A)$. \newline
+  $(\subseteq)$ Let $y \in (f^{-1})^{-1}(A)$. By definition of preimage $f^{-1}(y) \in A$. Set $a := f^{-1}(y)$. Then $a \in A$ and $f(a) = f(f^{-1}(y)) = y$. Hence $y \in f(A)$. \newline
+  $(\supseteq)$ Let $y \in f(A)$. Then by definition of image there exists $a \in A$ with $f(a) = y$. Applying the inverse to $y$ we get
+  $$f^{-1}(y) = f^{-1}(f(a)) = a$$
+  Since $a \in A$, we have $f^{-1}(y) \in A$, so $y \in (f^{-1})^{-1}(A)$. \newline
   Hence $(f^{-1})^{-1}(A) = f(A)$.
 \end{proof}
 
 \problem Let $X$ be a topological space and let $A\subset B\subset X$.
 Show that the subspace topology on $A$ as a subspace of $B$ is the same
-as the subspace topology on $A$ as a subspace of $X$.  Note that $B$ 
+as the subspace topology on $A$ as a subspace of $X$.  Note that $B$
 in this problem has the subspace topology (as a subspace of $X$).
-
+\newline
 \begin{proof}
-  $(\subseteq)$ Let $W \in \mathcal{T}_A^B$. Then $W = A \cap V$ for some $V \in \mathcal{T}_B$, and $V = B \cap U$ for some $U \in \mathcal{T}$. Substituting $V$ we get :
-  $$W = A \cap (B \cap U) = (A \cap B) \cap U $$
-  Since $A \subset B$, then $(A \cap B) = A$. Substituting above we get $W = A \cap U$. Hence $W \in \mathcal{T}_A^X$. \newline
-  $(\supseteq)$ We want to show that $\mathcal{T}_A^X \subseteq \mathcal{T}_A^X$. Let $W \in \mathcal{T}_A^X$, so $W = A \cap U$ with $U \in \mathcal{T}$. Set $V := B \cap U \in \mathcal{T}_B$. Then
+  Let $\mathcal{T}$ be the topology on $X$, $\mathcal{T}_B$ the subspace topology on $B$, $\mathcal{T}_A^B$ the subspace topology on $A$ as a subspace of $B$, and $\mathcal{T}_A^X$ the subspace topology on $A$ as a subspace of $X$. \newline
+  $(\subseteq)$ Let $W \in \mathcal{T}_A^B$. Then $W = A \cap V$ for some $V \in \mathcal{T}_B$, and $V = B \cap U$ for some $U \in \mathcal{T}$. Substituting $V$ we get
+  $$W = A \cap (B \cap U) = (A \cap B) \cap U$$
+  Since $A \subseteq B$, $A \cap B = A$. Substituting above we get $W = A \cap U$. Hence $W \in \mathcal{T}_A^X$. \newline
+  $(\supseteq)$ We want to show that $\mathcal{T}_A^X \subseteq \mathcal{T}_A^B$. Let $W \in \mathcal{T}_A^X$, so $W = A \cap U$ with $U \in \mathcal{T}$. Set $V := B \cap U \in \mathcal{T}_B$. Then
   $$A \cap V = (A \cap B) \cap U = A \cap U = W$$
   so $W \in \mathcal{T}_A^B$. \newline
   Therefore $\mathcal{T}_A^B = \mathcal{T}_A^X$.
 \end{proof}
 
 \problem Suppose $X$ is a topological space and that $A\subset X$.
-Show that $A$ is a compact subset of $X$ if and only if $A$ is a compact 
+Show that $A$ is a compact subset of $X$ if and only if $A$ is a compact
 subset of $A$ (with the subspace topology on $A$).
 \newline
 \begin{proof}
-  Let $\{W_i\}_{i \in I} \subseteq \mathcal{T}_A$ be an open cover of $A$.
+  Let $\mathcal{T}$ be the topology on $X$ and $\mathcal{T}_A$ the subspace topology on $A$. \newline
+  ($\implies$) Assume $A$ is a compact subset of $X$. Let $\{W_i\}_{i \in I} \subseteq \mathcal{T}_A$ be an open cover with $A=\bigcup_{i \in I} W_i$. For each $i$ choose $U_i \in \mathcal{T}$ with $W_i = A \cap U_i$. Since $W_i \subseteq U_i$:
+  $$A = \bigcup_{i \in I} W_i \subseteq \bigcup_{i \in I}U_i,$$
+  so $\{U_i\}_{i \in I}$ is a cover of $A$ by sets open in $X$. By hypothesis there are $i_1,\dots,i_n \in I$ with $A \subseteq U_{i_1} \cup \dots \cup U_{i_n}$. Then:
+  $$A = A \cap \bigcup_{k=1}^n U_{i_k} = \bigcup_{k=1}^n(A \cap U_{i_k}) = \bigcup_{k=1}^n W_{i_k}.$$
+  So $\{W_{i_k}\}_{k=1}^n$ is a finite subcover, and $A$ is a compact subset of $A$. \newline
+  ($\impliedby$) Assume $A$ is a compact subset of $A$. Let $\{U_i\}_{i \in I} \subseteq \mathcal{T}$ with $A \subseteq \bigcup_{i \in I} U_i$. Set $W_i := A \cap U_i$. Then $W_i \in \mathcal{T}_A$ and:
+  $$\bigcup_{i \in I} W_i = \bigcup_{i \in I}(A \cap U_i) = A \cap \bigcup_{i \in I} U_i = A,$$
+  so $\{W_i\}_{i \in I}$ is an open cover of $A$ in $\mathcal{T}_A$. By hypothesis there are $i_1,\dots,i_n \in I$ with $A = W_{i_1} \cup \dots \cup W_{i_n}$. Since $W_{i_k} \subseteq U_{i_k}$:
+  $$A = \bigcup_{k=1}^n W_{i_k} \subseteq \bigcup_{k=1}^n U_{i_k}.$$
+  So $\{U_{i_k}\}_{k=1}^n$ is a finite subcover, and $A$ is a compact subset of $X$.
 \end{proof}
 
 \problem Let $X$ and $Y$ be topological spaces and let $A\subset X$ and $B\subset Y$.
 Then $A\times B$ is a subset of $X\times Y$ and has the subspace topology.
-But also, $A$ has the subspace topology (as a subspace of $X$) and similarly 
-$B$ has the subspace topology, so $A\times B$ has the product topology 
+But also, $A$ has the subspace topology (as a subspace of $X$) and similarly
+$B$ has the subspace topology, so $A\times B$ has the product topology
 as a product of two subspaces.  Show that these two topologies are the same.
+\newline
+\begin{proof}
+  Let $\mathcal{T}_X, \mathcal{T}_Y$ be the topologies on $X, Y$ and $\mathcal{T}_A, \mathcal{T}_B$ the subspace topologies on $A, B$. Let $\mathcal{T}_S$ be the subspace topology on $A \times B$ as a subspace of $X \times Y$, and $\mathcal{T}_P$ the product topology on $A \times B$ from $\mathcal{T}_A$ and $\mathcal{T}_B$. Recall that the open rectangles $U \times V$ form a basis for a product topology. The key identity is: for $U \subseteq X$ and $V \subseteq Y$,
+  $$(A \times B) \cap (U \times V) = (A \cap U) \times (B \cap V).$$
+  Indeed $(a,b)$ is in the left side iff $a \in A$, $b \in B$, $a \in U$, $b \in V$, iff $a \in A \cap U$ and $b \in B \cap V$. \newline
+  $(\subseteq)$ Let $O \in \mathcal{T}_S$, so $O = (A \times B) \cap G$ for some $G$ open in $X \times Y$. Let $(a,b) \in O$. Since $(a,b) \in G$ there are $U \in \mathcal{T}_X$, $V \in \mathcal{T}_Y$ with $(a,b) \in U \times V \subseteq G$. Then
+  $$(a,b) \in (A \cap U) \times (B \cap V) = (A \times B) \cap (U \times V) \subseteq (A \times B) \cap G = O.$$
+  Since $A \cap U \in \mathcal{T}_A$ and $B \cap V \in \mathcal{T}_B$, $(A \cap U) \times (B \cap V) \in \mathcal{T}_P$. So every point of $O$ has a $\mathcal{T}_P$-open neighborhood contained in $O$, hence $O$ is a union of $\mathcal{T}_P$-open sets and $O \in \mathcal{T}_P$. \newline
+  $(\supseteq)$ Let $O \in \mathcal{T}_P$. For each $p \in O$ there are $W_p \in \mathcal{T}_A$, $Z_p \in \mathcal{T}_B$ with $p \in W_p \times Z_p \subseteq O$. Choose $U_p \in \mathcal{T}_X$, $V_p \in \mathcal{T}_Y$ with $W_p = A \cap U_p$ and $Z_p = B \cap V_p$. Then
+  $$O = \bigcup_{p \in O} (W_p \times Z_p) = \bigcup_{p \in O} \big((A \times B) \cap (U_p \times V_p)\big) = (A \times B) \cap \bigcup_{p \in O} (U_p \times V_p).$$
+  Set $G := \bigcup_{p \in O} (U_p \times V_p)$, which is open in $X \times Y$ as a union of open rectangles. So $O = (A \times B) \cap G \in \mathcal{T}_S$. \newline
+  Therefore $\mathcal{T}_S = \mathcal{T}_P$.
+\end{proof}
 
 \problem \textbf{(AI Free)}
 Suppose $X$ and $Y$ are topological spaces and $Y$ is compact. Let $x\in X$
@@ -65,7 +86,39 @@ Show that there is an open set $V\subset X$ with $x\in V$ and $V\times Y\subsete
 Hint: cover the fiber with open rectangles, each contained in $W$.  Show that
 you can, in fact, use finitely many of the rectangles.  Then build $V$.
 
+\begin{proof}
+For each $y \in Y$, the point $(x,y)$ lies in $W$, since $\{x\}\times Y \subseteq W$.
+Because $W$ is open in the product topology, there is a basis element
+$U_y \times O_y$, with $U_y$ open in $X$ and $O_y$ open in $Y$, such that
+\[
+  (x,y) \in U_y \times O_y \subseteq W.
+\]
+
+The collection $\{O_y\}_{y\in Y}$ is an open cover of $Y$, since $y \in O_y$
+for each $y$. Since $Y$ is compact, finitely many of these sets cover $Y$, say
+\[
+  Y = O_{y_1} \cup \cdots \cup O_{y_n}.
+\]
+
+Let
+\[
+  V = U_{y_1} \cap \cdots \cap U_{y_n}.
+\]
+Then $V$ is open in $X$, being a finite intersection of open sets, and
+$x \in V$, since $x \in U_{y_k}$ for each $k$.
+
+We claim that $V \times Y \subseteq W$. Let $(a,b) \in V \times Y$. Since the
+sets $O_{y_k}$ cover $Y$, we have $b \in O_{y_k}$ for some $k$. Moreover,
+$a \in V \subseteq U_{y_k}$. Therefore
+\[
+  (a,b) \in U_{y_k} \times O_{y_k} \subseteq W.
+\]
+Hence $V \times Y \subseteq W$, and $V$ is the required open set.
+\end{proof}
+
 \problem AI Use. Please describe specifically how you used AI to help complete this assignment.
+
+Avoiding
 
 \end{problems}
 
