@@ -15,13 +15,31 @@
 \problem (Sutherland 12.2) Suppose that $\{A, B\}$ is a partition of a topological
 space $X$ and that $f\colon X\to Y$ is a map to another space $Y$. Prove that if the
 restrictions $f|_A$ and $f|_B$ are both continuous then $f$ is continuous.
-
+\newline
 \begin{proof}
   Let $V \subseteq Y$ be open. We want to show that $f$ is continuous so it suffices to show that $f^-1(V)$ is open in $X$.
+
+  By hypothesis $f|_A$ is continuous, so $(f|_A)^{-1}(V) = A \cap f^{-1}(V)$ is open in $A$,
+  so there is an open set $U \subseteq X$ with $A \cap f^{-1}(V) = A \cap U$. Since $\{A, B\}$ is a partition of $X$, $A$ is open in $X$. Specifically $A \cap f^{-1}(V)$ is open in $X$. By the same argument with $B$ in place of $A$, we find $B \cap f^{-1}(V)$ is open in $X$.
+
+  Since $X = A \cup B$:
+  \[
+    f^{-1}(V) = f^{-1}(V) \cap (A \cup B)
+              = \bigl(A \cap f^{-1}(V)\bigr) \cup \bigl(B \cap f^{-1}(V)\bigr),
+  \]
+  So $f^{-1}(V)$ is the union of two open sets, both of which are open in $X$.
+  Thus $f^{-1}(V)$ is open in $X$ and as a consequence $f$ is continuous.
 \end{proof}
 
 \problem (Sutherland 12.3) Prove that any infinite set with the co-finite topology
 (see Example 7.9) is connected.
+\newline
+\begin{proof}
+  Suppose, for contradiction, that $X$ is not connected. That $\{U,V\}$ is a partition of $X$. Then $U$ and $V$ are open and non-empty. By definition of the cofinite topology it follows that $X \setminus U$ is finite. Similarly, $X \setminus V$ is finite. Since $U \cap V = \emptyset$, by DeMorgan's law:
+  $$X = X \setminus (U \cap V) = (X \setminus U) \cup (X \setminus V)$$
+  So $X$ is a nunion of two finite sets$, This contradicts the assumption that $X$ is infinite$. Thus $X$ has no partition and $X$ is connected.
+  
+\end{proof}
 
 \problem (Sutherland 12.5) Suppose that for each $i\in\{1,2,\dots,n\}$, $A_i$ is a
 connected subset of a space $X$, such that $A_i\cap A_{i+1}\neq\emptyset$ for each
