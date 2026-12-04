@@ -8,6 +8,9 @@
 
 \doclabel{Math F404: Homework 11}
 \docdate{Due: November 17, 2026}
+\docauthor{Christopher Munoz}
+
+\usepackage{tikz}
 
 \begin{document}
 \begin{problems}
@@ -44,25 +47,91 @@ restrictions $f|_A$ and $f|_B$ are both continuous then $f$ is continuous.
 connected subset of a space $X$, such that $A_i\cap A_{i+1}\neq\emptyset$ for each
 $i\in\{1,2,\dots,n-1\}$. Prove that $\bigcup_{i=1}^{n} A_i$ is connected. Does this
 result extend to an infinite sequence $(A_i)$ of connected subsets?
+\newline
+\begin{proof}
+  We first show a lemma: if $\{C_j\}_{j \in J}$ is a family of connected subsets of $X$ and there is a point $p$ with $p \in C_j$ for every $j$, then $C := \bigcup_{j \in J} C_j$ is connected. \newline
+  Suppose, for contradiction, that $\{U, V\}$ is a partition of $C$, so $U, V$ are open in $C$, non-empty, disjoint and $U \cup V = C$. WLOG $p \in U$. Fix $j \in J$. Then $C_j \cap U$ and $C_j \cap V$ are open in $C_j$ (the subspace topology on $C_j$ as a subspace of $C$ is the same as a subspace of $X$, HW12), they are disjoint and their union is $C_j$. Since $C_j$ is connected one of them is empty. But $p \in C_j \cap U$, so $C_j \cap V = \emptyset$ and $C_j \subseteq U$. Since $j$ was arbitrary,
+  $$C = \bigcup_{j \in J} C_j \subseteq U$$
+  so $V = C \setminus U = \emptyset$. This contradicts $V$ being non-empty. Thus $C$ is connected. \newline
+
+  Now set $B_k := A_1 \cup \dots \cup A_k$. We show by induction on $k$ that $B_k$ is connected. \newline
+  \textbf{Base case:} $B_1 = A_1$ is connected by hypothesis. \newline
+  \textbf{Inductive step:} Suppose $B_k$ is connected for some $k < n$. Since $A_k \subseteq B_k$,
+  $$B_k \cap A_{k+1} \supseteq A_k \cap A_{k+1} \neq \emptyset$$
+  so we may pick $p \in B_k \cap A_{k+1}$. Then $B_k$ and $A_{k+1}$ are connected sets that both contain $p$, so by the lemma $B_{k+1} = B_k \cup A_{k+1}$ is connected. \newline
+  By induction $B_n = \bigcup_{i=1}^n A_i$ is connected. \newline
+
+  \textbf{Infinite case:} Yes, the result extends. Let $(A_i)_{i \in \Nats}$ be connected with $A_i \cap A_{i+1} \neq \emptyset$ for all $i$. By the finite case each $B_n = \bigcup_{i=1}^n A_i$ is connected. Since $A_1 \cap A_2 \neq \emptyset$, $A_1$ is non-empty, so pick $p \in A_1$. Then $p \in A_1 \subseteq B_n$ for every $n$, so by the lemma
+  $$\bigcup_{n \in \Nats} B_n = \bigcup_{i \in \Nats} A_i$$
+  is connected.
+\end{proof}
 
 \problem (Sutherland 12.6) A map $f\colon X\to\Reals$ from a space $X$ is said to be
 \emph{locally constant} if for each $x\in X$ there is some open set $U$ with $x\in U$
 and $f|_U$ constant. Prove that if $X$ is connected then every locally constant map
 $f\colon X\to\Reals$ is constant. Is this still true if $\Reals$ is replaced by an
 arbitrary topological space?
+\newline
+\begin{proof}
+  Suppose $X$ is connected and $f\colon X \to \Reals$ is locally constant. If $X = \emptyset$ there is nothing to show, so fix $x_0 \in X$ and set $c := f(x_0)$. Let
+  $$U := f^{-1}(\{c\}), \qquad V := X \setminus U = \{x \in X : f(x) \neq c\}.$$
+  We show $U$ and $V$ are both open. Let $x \in X$. Since $f$ is locally constant there is an open set $W_x$ with $x \in W_x$ and $f|_{W_x}$ constant, so $f(w) = f(x)$ for all $w \in W_x$. If $x \in U$ then $f(w) = f(x) = c$ for all $w \in W_x$, so $x \in W_x \subseteq U$. If $x \in V$ then $f(w) = f(x) \neq c$ for all $w \in W_x$, so $x \in W_x \subseteq V$. Hence every point of $U$ has an open neighborhood inside $U$, and the same for $V$, so
+  $$U = \bigcup_{x \in U} W_x, \qquad V = \bigcup_{x \in V} W_x$$
+  are open. \newline
+  Now $U \cap V = \emptyset$ and $U \cup V = X$. If $V \neq \emptyset$, then since $x_0 \in U$, $\{U, V\}$ would be a partition of $X$, contradicting that $X$ is connected. So $V = \emptyset$, $U = X$, and $f(x) = c$ for all $x \in X$. Thus $f$ is constant. \newline
+
+  \textbf{Arbitrary space:} Yes, this is still true if $\Reals$ is replaced by any topological space $Y$. The argument above never used anything about $\Reals$: it only used that $U = f^{-1}(\{c\})$ and its complement are unions of the sets $W_x$, which is true for any codomain $Y$.
+\end{proof}
 
 \problem (Sutherland 12.7) Show that any polynomial equation of odd degree with real
 coefficients has at least one real root.
+\newline
+\begin{proof}
+  Let $q(x) = b_n x^n + b_{n-1}x^{n-1} + \dots + b_0$ with $b_i \in \Reals$, $b_n \neq 0$ and $n$ odd. Since $q$ and $q/b_n$ have the same roots we can divide through by $b_n$ and consider
+  $$p(x) = x^n + a_{n-1}x^{n-1} + \dots + a_0, \qquad a_i := b_i/b_n.$$
+  Set $S := |a_0| + |a_1| + \dots + |a_{n-1}|$ and $M := S + 1 \geq 1$. For $0 \leq k \leq n-1$ we have $M^k \leq M^{n-1}$ since $M \geq 1$. So by the triangle inequality
+  $$\Bigl|\sum_{k=0}^{n-1} a_k (\pm M)^k\Bigr| \leq \sum_{k=0}^{n-1} |a_k| M^k \leq S M^{n-1} < M \cdot M^{n-1} = M^n.$$
+  Hence
+  $$p(M) = M^n + \sum_{k=0}^{n-1} a_k M^k > M^n - M^n = 0,$$
+  and since $n$ is odd $(-M)^n = -M^n$, so
+  $$p(-M) = -M^n + \sum_{k=0}^{n-1} a_k (-M)^k < -M^n + M^n = 0.$$
+  Now $p$ is continuous (it is a polynomial) and $[-M, M]$ is connected, so $p([-M,M])$ is a connected subset of $\Reals$, which means it is an interval. It contains the negative number $p(-M)$ and the positive number $p(M)$, so it contains $0$. Thus there is $x \in [-M, M]$ with $p(x) = 0$, and so $q(x) = b_n p(x) = 0$.
+\end{proof}
 
 \problem (Sutherland 12.8) Prove that any continuous function $f\colon[a,b]\to[a,b]$
 has a fixed point, that is, a point $x\in[a,b]$ such that $f(x)=x$.
+\newline
+\begin{proof}
+  Define $g\colon [a,b] \to \Reals$ by $g(x) := f(x) - x$. Then $g$ is continuous as a difference of continuous functions. Since $f(a), f(b) \in [a,b]$,
+  $$g(a) = f(a) - a \geq 0, \qquad g(b) = f(b) - b \leq 0.$$
+  If $g(a) = 0$ or $g(b) = 0$ then $a$ or $b$ is a fixed point and we are done. Otherwise $g(b) < 0 < g(a)$. Since $[a,b]$ is connected and $g$ is continuous, $g([a,b])$ is a connected subset of $\Reals$, so it is an interval. It contains $g(b) < 0$ and $g(a) > 0$, so it contains $0$. So there is $x \in [a,b]$ with $g(x) = 0$, that is $f(x) = x$.
+\end{proof}
 
 \problem (Sutherland 12.12) Prove that the function space $C[0,1]$ of all continuous
 real-valued functions on $[0,1]$ with the sup metric (see Example 5.13) is
 path-connected and hence connected.
+\newline
+\begin{proof}
+  Recall the sup metric is $d(f,g) = \sup_{x \in [0,1]} |f(x) - g(x)|$, which is finite since $|f - g|$ is continuous on the compact set $[0,1]$. Let $f, g \in C[0,1]$. Define $\gamma\colon [0,1] \to C[0,1]$ by
+  $$\gamma(s) := (1-s)f + sg, \qquad \text{i.e. } \gamma(s)(x) = (1-s)f(x) + s\,g(x).$$
+  Each $\gamma(s)$ is a sum of scalar multiples of continuous functions, so $\gamma(s) \in C[0,1]$. Also $\gamma(0) = f$ and $\gamma(1) = g$. \newline
+  We show $\gamma$ is continuous. For $s, s' \in [0,1]$ and $x \in [0,1]$:
+  $$\gamma(s)(x) - \gamma(s')(x) = (s' - s)f(x) + (s - s')g(x) = (s - s')\bigl(g(x) - f(x)\bigr).$$
+  Taking the sup over $x$,
+  $$d\bigl(\gamma(s), \gamma(s')\bigr) = |s - s'|\, d(f,g).$$
+  Let $\epsilon > 0$ and set $\delta := \epsilon / (d(f,g) + 1)$. If $|s - s'| < \delta$ then
+  $$d\bigl(\gamma(s), \gamma(s')\bigr) = |s-s'|\,d(f,g) < \frac{\epsilon\, d(f,g)}{d(f,g) + 1} < \epsilon.$$
+  So $\gamma$ is continuous and is a path in $C[0,1]$ from $f$ to $g$. Since $f, g$ were arbitrary, $C[0,1]$ is path-connected. Every path-connected space is connected, so $C[0,1]$ is connected.
+\end{proof}
 
 \problem (Sutherland 12.13) Suppose that $f\colon X\to Y$ is a continuous map from a
 path-connected space $X$ onto a space $Y$. Show that $Y$ is path-connected.
+\newline
+\begin{proof}
+  Let $y_1, y_2 \in Y$. Since $f$ is onto there are $x_1, x_2 \in X$ with $f(x_1) = y_1$ and $f(x_2) = y_2$. Since $X$ is path-connected there is a continuous $\gamma\colon [0,1] \to X$ with $\gamma(0) = x_1$ and $\gamma(1) = x_2$. Then $f \circ \gamma\colon [0,1] \to Y$ is continuous as a composition of continuous maps, and
+  $$(f\circ\gamma)(0) = f(x_1) = y_1, \qquad (f \circ \gamma)(1) = f(x_2) = y_2.$$
+  So $f \circ \gamma$ is a path in $Y$ from $y_1$ to $y_2$. Since $y_1, y_2$ were arbitrary, $Y$ is path-connected.
+\end{proof}
 
 \problem Let $X$ be the the set $\{(x,\sin(\pi/x))\in \Reals^2: 0<x\le 1\Ints\}$
 and let $X^*=X\cup (0,1)$.  On this assignment and the next you will show
@@ -83,13 +152,54 @@ closed in $[0,1]$ then $\gamma(t)=*$ for all $t\in [0,1]$.
 is open in $X^*$.
 \item Let $C=\pi(B)$
 where $\pi$ is projection onto the $x$-axis.  Write down 
-the set $C$ explicitly as a disjoint union of open intervals along 
+the set $C$ explicitly as a disjoint union of open intervals along
 with the single point $0$.
 \end{subproblems}
+\subsol
+\begin{proof}
+  Suppose $A$ is both open and closed in $[0,1]$. Since $[0,1]$ is connected, its only subsets that are both open and closed are $\emptyset$ and $[0,1]$ (otherwise $\{A, [0,1]\setminus A\}$ would be a partition). Since $\gamma(0) = *$ we have $0 \in A$, so $A \neq \emptyset$. Hence $A = [0,1]$, i.e. $\gamma(t) = *$ for all $t \in [0,1]$.
+\end{proof}
+
+\subsol
+\begin{proof}
+  $\Reals^2$ is a metric space, so the singleton $\{*\}$ is closed in $\Reals^2$. $X^*$ has the subspace topology, and $\{*\} = X^* \cap \{*\}$, so $\{*\}$ is closed in $X^*$. Since $\gamma$ is continuous, preimages of closed sets are closed, so $A = \gamma^{-1}(\{*\})$ is closed in $[0,1]$.
+\end{proof}
+
+\subsol
+\textbf{Sketch:} $B$ is the point $*$ together with the ``humps'' of the graph of $\sin(\pi/x)$ that lie strictly above the $x$-axis (drawn thick below). The dotted segment on the $y$-axis is \emph{not} part of $X^*$; only the point $*$ is.
+\begin{center}
+\begin{tikzpicture}[xscale=9, yscale=1.4]
+  \draw[->] (-0.03,0) -- (1.08,0) node[right] {$x$};
+  \draw[->] (0,-1.3) -- (0,1.4) node[above] {$y$};
+  \draw[dotted] (0,-1) -- (0,1);
+  \draw[gray] plot[domain=0.045:1, samples=2000] (\x, {sin(pi/\x r)});
+  \foreach \k in {1,...,11} {
+    \draw[very thick, blue] plot[domain={1/(2*\k+1)+0.0003}:{1/(2*\k)-0.0003}, samples=120] (\x, {sin(pi/\x r)});
+  }
+  \fill[blue] (0,1) circle (0.012 and 0.08);
+  \node[left] at (0,1) {$*$};
+  \node[below] at (1,0) {$1$};
+  \node[below] at (0.5,0) {$\tfrac12$};
+  \node[below] at (0.3333,0) {$\tfrac13$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+  The projection $p_2\colon \Reals^2 \to \Reals$, $p_2(x,y) = y$ is continuous and $(0,\infty)$ is open in $\Reals$, so $\Reals \times (0,\infty) = p_2^{-1}((0,\infty))$ is open in $\Reals^2$. Since $X^*$ has the subspace topology, $B = X^* \cap (\Reals \times (0,\infty))$ is open in $X^*$.
+\end{proof}
+
+\subsol
+\begin{proof}
+  The point $* = (0,1)$ has positive $y$-coordinate, so $* \in B$ and $\pi(*) = 0 \in C$. Every other point of $X^*$ is $(x, \sin(\pi/x))$ with $0 < x \leq 1$, and it lies in $B$ iff $\sin(\pi/x) > 0$. Now $\sin\theta > 0$ iff $\theta \in (2k\pi, (2k+1)\pi)$ for some $k \in \Ints$, so
+  $$\sin(\pi/x) > 0 \iff 2k < \frac{1}{x} < 2k+1 \text{ for some } k \in \Ints \iff \frac{1}{2k+1} < x < \frac{1}{2k} \text{ for some } k \in \Ints.$$
+  Since $0 < x \leq 1$ we have $1/x \geq 1$, so $k \leq 0$ is impossible ($1/x < 2k+1 \leq 1$), and $k \geq 1$. Hence
+  $$C = \{0\} \cup \bigcup_{k=1}^{\infty} \left(\frac{1}{2k+1}, \frac{1}{2k}\right) = \{0\} \cup \left(\tfrac13, \tfrac12\right) \cup \left(\tfrac15, \tfrac14\right) \cup \left(\tfrac17, \tfrac16\right) \cup \cdots$$
+  These intervals are pairwise disjoint because $\frac{1}{2k+2} < \frac{1}{2k+1}$, so the interval for $k+1$ lies entirely to the left of the interval for $k$, and none of them contains $0$.
+\end{proof}
 
 
 \problem AI Use. Please describe specifically how you used AI to help complete this assignment.
-
+\newline
+Helped me make the graph in LaTeX.
 \end{problems}
 
 \end{document}

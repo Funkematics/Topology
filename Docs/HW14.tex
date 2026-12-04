@@ -1,0 +1,166 @@
+\documentclass[minion]{homework}
+
+% Some common macros
+\newcommand{\Reals}{\ensuremath{\mathbb R}}% Gives you a shortcut for writing the blackboard R for the real numbers - \RR
+\newcommand{\Rats}{\ensuremath{\mathbb Q}} % Gives you a shortcut for writing the blackboard N for the natural numbers - \NN
+\newcommand{\Nats}{\ensuremath{\mathbb N}} % Gives you a shortcut for writing the blackboard N for the natural numbers - \NN
+\newcommand{\Ints}{\ensuremath{\mathbb Z}} % Gives you a shortcut for writing the blackboard Z for the integer numbers - \ZZ
+
+\doclabel{Math F404: Homework 14}
+\docdate{Due: December 3, 2026}
+\docauthor{Christopher Munoz}
+
+\begin{document}
+\begin{problems}
+
+\problem (Sutherland 14.1) Prove that the open unit interval $(0,1)$ is not
+sequentially compact.
+\newline
+\begin{proof}
+  Consider the sequence $x_n := \frac{1}{n+1}$ in $(0,1)$. In $\Reals$ we have $x_n \to 0$. Suppose, for contradiction, that some subsequence $(x_{n_k})$ converges in $(0,1)$ to a point $L \in (0,1)$. The metric on $(0,1)$ is the restriction of the metric on $\Reals$, so $x_{n_k} \to L$ in $\Reals$ as well. But a subsequence of a convergent sequence converges to the same limit, so $x_{n_k} \to 0$ in $\Reals$. Limits in a metric space are unique, so $L = 0$, which contradicts $L \in (0,1)$. Thus $(x_n)$ has no subsequence converging in $(0,1)$, and $(0,1)$ is not sequentially compact.
+\end{proof}
+
+\problem (Sutherland 14.2) Prove that a sequentially compact metric space is bounded.
+\newline
+\begin{proof}
+  Let $(X,d)$ be sequentially compact. If $X = \emptyset$ it is bounded, so fix $x_0 \in X$. Suppose, for contradiction, that $X$ is not bounded. Then for every $n \in \Nats$ there is $x_n \in X$ with $d(x_n, x_0) > n$ (otherwise $X \subseteq B_n(x_0)$ would be bounded). By sequential compactness there is a subsequence $x_{n_k} \to x$ for some $x \in X$. So there is $K$ with $d(x_{n_k}, x) < 1$ for all $k \geq K$. Then for $k \geq K$, by the triangle inequality
+  $$n_k < d(x_{n_k}, x_0) \leq d(x_{n_k}, x) + d(x, x_0) < 1 + d(x,x_0).$$
+  But $n_k \geq k$, so $n_k \to \infty$, while $1 + d(x,x_0)$ is a fixed real number. This is a contradiction. Thus $X$ is bounded.
+\end{proof}
+
+\problem (Sutherland 14.3) Prove that a closed subset of a sequentially compact
+metric space is sequentially compact.
+\newline
+\begin{proof}
+  Let $X$ be a sequentially compact metric space and $A \subseteq X$ closed. Let $(a_n)$ be a sequence in $A$. Then $(a_n)$ is a sequence in $X$, so there is a subsequence $a_{n_k} \to x$ for some $x \in X$. Since $A$ is closed in a metric space, it contains the limit of every convergent sequence of its points, so $x \in A$. The metric on $A$ is the restriction of the metric on $X$, so $a_{n_k} \to x$ in $A$. Thus every sequence in $A$ has a subsequence converging in $A$, and $A$ is sequentially compact.
+\end{proof}
+
+\problem (Sutherland 14.4) Prove that a sequentially compact subspace of a metric
+space $X$ is closed in $X$.
+\newline
+\begin{proof}
+  Let $A \subseteq X$ be sequentially compact. In a metric space a set is closed iff it contains the limits of all its convergent sequences, so let $(a_n)$ be a sequence in $A$ with $a_n \to x \in X$. We want to show $x \in A$. Since $A$ is sequentially compact there is a subsequence $a_{n_k} \to a$ for some $a \in A$. But a subsequence of a convergent sequence converges to the same limit, so also $a_{n_k} \to x$. Limits in a metric space are unique, so $x = a \in A$. Thus $A$ is closed in $X$.
+\end{proof}
+
+\problem (Sutherland 14.5) Prove that if $f\colon X\to Y$ is a continuous map of
+metric spaces and $X$ is sequentially compact then so is $f(X)$.
+\newline
+\begin{proof}
+  Let $(y_n)$ be a sequence in $f(X)$. For each $n$ choose $x_n \in X$ with $f(x_n) = y_n$. Since $X$ is sequentially compact there is a subsequence $x_{n_k} \to x$ for some $x \in X$. Since $f$ is continuous between metric spaces it preserves convergent sequences, so
+  $$y_{n_k} = f(x_{n_k}) \to f(x) \in f(X).$$
+  Thus every sequence in $f(X)$ has a subsequence converging in $f(X)$, and $f(X)$ is sequentially compact.
+\end{proof}
+
+\problem (Sutherland 14.7) Prove that any continuous map from a sequentially compact
+metric space to another metric space has bounded image.
+\newline
+\begin{proof}
+  Let $f\colon X \to Y$ be continuous with $X$ sequentially compact. By 14.5, $f(X)$ is sequentially compact. By 14.2, a sequentially compact metric space is bounded, so $f(X)$ is bounded.
+\end{proof}
+
+\problem (Sutherland 14.8) Suppose that $X$ is a sequentially compact metric space
+and that $f\colon X\to\Reals$ is continuous. Prove that $f$ attains its bounds on $X$.
+\newline
+\begin{proof}
+  Assume $X \neq \emptyset$. By 14.5, $f(X)$ is a sequentially compact subspace of $\Reals$. By 14.2 it is bounded, and by 14.4 it is closed in $\Reals$. Since $f(X)$ is non-empty and bounded above, by completeness of $\Reals$ it has a supremum $s := \sup f(X)$. For each $n \in \Nats$, $s - \frac1n$ is not an upper bound, so there is $y_n \in f(X)$ with
+  $$s - \frac1n < y_n \leq s.$$
+  So $y_n \to s$. Since $f(X)$ is closed it contains $s$, so there is $x_1 \in X$ with $f(x_1) = s$. \newline
+  The same argument with $i := \inf f(X)$ and $i \leq y_n < i + \frac1n$ gives $x_2 \in X$ with $f(x_2) = i$. Thus
+  $$f(x_2) \leq f(x) \leq f(x_1) \quad \text{for all } x \in X,$$
+  and $f$ attains its bounds.
+\end{proof}
+
+\problem (Sutherland 14.9) Prove that the product of two sequentially compact metric
+spaces is sequentially compact.
+\newline
+\begin{proof}
+  Let $(X, d_X)$ and $(Y, d_Y)$ be sequentially compact and give $X \times Y$ the product metric $d\bigl((x,y),(x',y')\bigr) = \sqrt{d_X(x,x')^2 + d_Y(y,y')^2}$. Since for $a, b \geq 0$ we have $\max(a,b) \leq \sqrt{a^2+b^2} \leq a + b$,
+  $$\max\bigl(d_X(x,x'),\, d_Y(y,y')\bigr) \leq d\bigl((x,y),(x',y')\bigr) \leq d_X(x,x') + d_Y(y,y').$$
+  So $(x_n, y_n) \to (x,y)$ in $X \times Y$ iff $x_n \to x$ in $X$ and $y_n \to y$ in $Y$. \newline
+  Let $\bigl((x_n, y_n)\bigr)$ be a sequence in $X \times Y$. Since $X$ is sequentially compact, $(x_n)$ has a subsequence $x_{n_k} \to x \in X$. Now $(y_{n_k})_k$ is a sequence in $Y$, and $Y$ is sequentially compact, so it has a subsequence $y_{n_{k_j}} \to y \in Y$. Since $(x_{n_{k_j}})_j$ is a subsequence of $(x_{n_k})_k$, also $x_{n_{k_j}} \to x$. By the above
+  $$(x_{n_{k_j}}, y_{n_{k_j}}) \to (x, y) \in X \times Y,$$
+  which is a convergent subsequence of $\bigl((x_n,y_n)\bigr)$. Thus $X \times Y$ is sequentially compact.
+\end{proof}
+
+\problem (Sutherland 14.13) Give another proof that $[a,b]$ is connected along the
+following lines. Suppose that $\{A,B\}$ is a partition of $[a,b]$, where $a\in A$.
+Since $A$, $B$ are open in $[a,b]$, for each $x\in[a,b]$ there is some
+$B_{\delta(x)}(x)$ entirely contained in either $A$ or $B$. Let $\varepsilon$ be a
+Lebesgue number for the open cover $\{B_{\delta(x)}(x) : x\in[a,b]\}$ of $[a,b]$
+and let $a=a_0<a_1<\dots<a_n=b$ be such that $a_i-a_{i-1}<\varepsilon$ for
+$i=1,2,\dots,n$. Deduce that $[a,b]\subseteq A$.
+\newline
+\begin{proof}
+  Suppose $\{A, B\}$ is a partition of $[a,b]$ with $a \in A$. Since $A$ and $B$ are open in $[a,b]$, for each $x \in [a,b]$ there is $\delta(x) > 0$ with $B_{\delta(x)}(x)$ (the ball in $[a,b]$) contained in $A$ or in $B$. These balls form an open cover of $[a,b]$, and $[a,b]$ is a sequentially compact metric space, so the cover has a Lebesgue number $\varepsilon > 0$. Choose $a = a_0 < a_1 < \dots < a_n = b$ with $a_i - a_{i-1} < \varepsilon$. \newline
+  We show by induction that $[a_{i-1}, a_i] \subseteq A$ for each $i = 1, \dots, n$, and in particular $a_i \in A$. \newline
+  For the step, suppose $a_{i-1} \in A$ (for $i = 1$ this is $a_0 = a \in A$). The set $[a_{i-1}, a_i]$ has diameter $a_i - a_{i-1} < \varepsilon$ and is contained in $B_\varepsilon(a_{i-1})$, so by the definition of a Lebesgue number it is contained in some ball $B_{\delta(x)}(x)$ of the cover. That ball lies entirely in $A$ or entirely in $B$. It contains $a_{i-1} \in A$, and $A \cap B = \emptyset$, so it lies in $A$. Hence
+  $$[a_{i-1}, a_i] \subseteq B_{\delta(x)}(x) \subseteq A,$$
+  and in particular $a_i \in A$. \newline
+  By induction,
+  $$[a,b] = \bigcup_{i=1}^n [a_{i-1}, a_i] \subseteq A.$$
+  But then $B = [a,b] \setminus A = \emptyset$, which contradicts $B$ being non-empty in a partition. So $[a,b]$ has no partition and is connected.
+\end{proof}
+
+\problem Let $X$ be the the set $\{(x,\sin(\pi/x))\in \Reals^2: 0<x\le 1\Ints\}$
+and let $X^*=X\cup (0,1)$.  You will now finish the proof
+that $X^*$ is not path connected.
+
+As before we'll denote the point
+$(0,1)=*$.  Consider a path $\gamma:[0,1]\to X^*$ with $\gamma(0)=*$ 
+The goal is to show that $\gamma$ is constant and hence there 
+is no path from $*$ to any other point in $X^*$.
+
+You showed that $\gamma^{-1}(\{*\})$ is closed and now need to show that 
+this same set is open.
+
+Recall $B= X^* \cap (\Reals\times (0,\infty))$. You showed $B$ is open.
+
+You also showed that $C=\pi(B)$ is the point zero together with
+disjoint intervals $I_k=(1/(2k+1),1/(2k))$.
+
+\begin{subproblems}
+\item Show that any connected subset of $C$ that contains $0$ is the singleton $\{0\}$.
+Hint: connected subsets of $\Reals$ are intervals; show that any subset of $C$
+containing $0$ and some other point is not an interval.
+\item Suppose $0\le t\le 1$ and that $\gamma(t)=*$. If $0<t<1$ show 
+that there is an $\epsilon>0$ so that $J=(t-\epsilon,t+\epsilon)\subset
+\gamma^{-1}(B)$.  Indicate the small modification needed 
+for $J$ if $t=0$ or $t=1$.
+\item Show that in fact $\gamma=*$ on $J$.  Hint $J$ is connected and look at $\pi(\gamma(J))$.
+\item Conclude $\gamma^{-1}(\{*\})$ is open.
+\end{subproblems}
+\subsol
+\begin{proof}
+  Let $S \subseteq C$ be connected with $0 \in S$. Suppose, for contradiction, that $S$ contains some $c \neq 0$. Then $c \in I_k = \left(\frac{1}{2k+1}, \frac{1}{2k}\right)$ for some $k \geq 1$. Let $p := \frac{1}{2k+1}$, so $0 < p < c$. We claim $p \notin C$. Clearly $p \neq 0$. If $p \in I_j$ for some $j \geq 1$ then
+  $$\frac{1}{2j+1} < \frac{1}{2k+1} < \frac{1}{2j} \implies 2j < 2k+1 < 2j+1,$$
+  but there is no integer strictly between $2j$ and $2j+1$. So $p \notin C$, and so $p \notin S$. Hence $S$ contains $0$ and $c$ but not $p$, which is between them, so $S$ is not an interval. Connected subsets of $\Reals$ are intervals, so $S$ is not connected, a contradiction. Thus $S = \{0\}$.
+\end{proof}
+
+\subsol
+\begin{proof}
+  Since $* = (0,1)$ has positive $y$-coordinate, $* \in B$, so $t \in \gamma^{-1}(B)$. By HW13, $B$ is open in $X^*$, and $\gamma$ is continuous, so $\gamma^{-1}(B)$ is open in $[0,1]$. So $\gamma^{-1}(B) = [0,1] \cap W$ for some open $W \subseteq \Reals$, and since $t \in W$ there is $\epsilon' > 0$ with $(t-\epsilon', t+\epsilon') \subseteq W$. \newline
+  If $0 < t < 1$, set $\epsilon := \min(\epsilon', t, 1-t) > 0$. Then $J = (t-\epsilon, t+\epsilon) \subseteq [0,1]$, and
+  $$J \subseteq [0,1] \cap (t-\epsilon', t+\epsilon') \subseteq [0,1] \cap W = \gamma^{-1}(B).$$
+  \textbf{Modification:} If $t = 0$ we instead take $\epsilon := \min(\epsilon', 1)$ and $J := [0, \epsilon)$, and if $t = 1$ we take $J := (1-\epsilon, 1]$. In each case $J$ is an interval, is open in $[0,1]$, contains $t$, and $J \subseteq \gamma^{-1}(B)$ by the same computation.
+\end{proof}
+
+\subsol
+\begin{proof}
+  $J$ is an interval, so it is connected. Since $\gamma$ is continuous, $\gamma(J)$ is connected. The projection $\pi\colon \Reals^2 \to \Reals$, $\pi(x,y) = x$, is continuous, so its restriction to $X^*$ is continuous and $\pi(\gamma(J))$ is a connected subset of $\Reals$. Since $J \subseteq \gamma^{-1}(B)$ we have $\gamma(J) \subseteq B$, so
+  $$\pi(\gamma(J)) \subseteq \pi(B) = C.$$
+  Also $t \in J$ and $\gamma(t) = *$, so $0 = \pi(*) \in \pi(\gamma(J))$. By part (a), $\pi(\gamma(J)) = \{0\}$. So every $s \in J$ has $\gamma(s) \in X^*$ with $x$-coordinate $0$. Every point of $X$ has $x$-coordinate $x > 0$, so the only point of $X^*$ with $x$-coordinate $0$ is $*$. Thus $\gamma(s) = *$ for all $s \in J$.
+\end{proof}
+
+\subsol
+\begin{proof}
+  Let $A := \gamma^{-1}(\{*\})$. For each $t \in A$, parts (b) and (c) give a set $J_t$ open in $[0,1]$ with $t \in J_t \subseteq A$. So
+  $$A = \bigcup_{t \in A} J_t$$
+  is a union of open sets, so $A$ is open in $[0,1]$. \newline
+  From HW13, $A$ is also closed, and so by HW13 part (a) $\gamma(t) = *$ for all $t \in [0,1]$. So every path starting at $*$ is constant. Since $X^*$ contains points other than $*$ (for example $(1, \sin\pi) = (1,0)$), there is no path from $*$ to such a point, and $X^*$ is not path connected.
+\end{proof}
+
+\problem AI Use. Please describe specifically how you used AI to help complete this assignment.
+
+\end{problems}
+
+\end{document}
